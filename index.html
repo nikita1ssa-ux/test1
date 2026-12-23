@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Puzzle Block Waifu</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-top">
+      <div class="logo">
+        <span class="logo-badge">PBW</span>
+        <span>Puzzle Block <em class="accent">Waifu</em></span>
+      </div>
+      <nav class="nav-links">
+        <button type="button" id="nav-help">How to play</button>
+        <button type="button" id="nav-solution">Solution</button>
+        <button type="button" class="pill-mode" id="nav-mode">18+ Vibe: OFF</button>
+      </nav>
+    </div>
+    <div class="lights" id="lights" aria-hidden="true"></div>
+  </header>
+
+  <main class="game-wrapper">
+    <section class="hud">
+      <div class="lvl-pill">
+        <span id="lvl-label">Level 1</span>
+        <span class="sep">|</span>
+        <span id="timer">00:00</span>
+      </div>
+      <div class="level-switch" id="level-switch"></div>
+      <div class="hud-icons">
+        <button type="button" class="icon-btn" id="btn-undo" title="Отменить шаг (Ctrl+Z)">↶</button>
+        <button type="button" class="icon-btn" id="btn-rotate" title="Повернуть (R / Space)">↻</button>
+        <button type="button" class="icon-btn" id="btn-reset" title="Сбросить уровень">⟳</button>
+        <button type="button" class="icon-btn" id="btn-sound" title="Звук">🔊</button>
+        <button type="button" class="icon-btn" id="btn-pause" title="Пауза">⏸</button>
+      </div>
+    </section>
+
+    <section class="arena" id="arena">
+      <div class="board-frame">
+        <span class="rivet tl"></span><span class="rivet tr"></span>
+        <span class="rivet bl"></span><span class="rivet br"></span>
+        <div class="board" id="board"></div>
+      </div>
+
+      <div class="tray" id="tray"></div>
+
+      <div class="trash" id="trash" title="Перетащи сюда, чтобы вернуть фигуру">
+        <div class="trash-lid"></div>
+        <div class="trash-body">
+          <span class="sticker s1">★</span>
+          <span class="sticker s2">♡</span>
+          <span class="sticker s3">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="game-footer">
+      <div id="status-line">Перетаскивай блоки на доску 4×4 без пустот. Клик / ПКМ / R — поворот.</div>
+      <div class="footer-right">
+        <button type="button" class="hint-btn" id="btn-hint">Hint</button>
+        <span class="counter" id="counter">0 / 16</span>
+      </div>
+    </footer>
+  </main>
+
+  <div class="modal" id="win-modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2>Готово</h2>
+      <p id="win-text">Уровень пройден</p>
+      <button type="button" class="modal-btn" id="btn-next">Следующий уровень</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
